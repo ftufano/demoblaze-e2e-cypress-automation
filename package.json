@@ -1,0 +1,9 @@
+{
+  "scripts": {
+    "test": "npx cypress run"
+  },
+  "devDependencies": {
+    "cypress": "^13.0.0",
+    "cypress-mochawesome-reporter": "^4.0.2"
+  }
+}
