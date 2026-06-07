@@ -4,11 +4,16 @@ import cartPage from "../support/pages/CartPage";
 
 describe("Demoblaze E2E Purchase Flow", () => {
   let clientData;
+  let productsData;
 
   before(() => {
     // Load client data from fixture
     cy.fixture("clientData").then((data) => {
       clientData = data;
+    });
+    // Load products data from fixture
+    cy.fixture("products").then((data) => {
+      productsData = data;
     });
   });
 
@@ -16,10 +21,10 @@ describe("Demoblaze E2E Purchase Flow", () => {
     // 1. Visit the home page (baseUrl is set in cypress.config.js)
     homePage.visit();
 
-    // 2. 1st product select which will be the Samsung galaxy s6
-    homePage.selectProduct("Samsung galaxy s6");
+    // 2. 1st product select from fixtures
+    homePage.selectProduct(productsData.firstProduct);
 
-    // 3. Add this Samsung galaxy s6 to the cart
+    // 3. Add this first product to the cart
     productPage.addToCart();
 
     // 4. Handle Javascript alert OK option of Product Added
@@ -28,10 +33,10 @@ describe("Demoblaze E2E Purchase Flow", () => {
     // 5. Click on Home link
     homePage.clickHomeLink();
 
-    // 6. 2nd product select will be the Nokia lumia 1520
-    homePage.selectProduct("Nokia lumia 1520");
+    // 6. 2nd product select from fixtures
+    homePage.selectProduct(productsData.secondProduct);
 
-    // 7. Add this Nokia lumia 1520 to the cart
+    // 7. Add this second product to the cart
     productPage.addToCart();
 
     // 8. Handle Javascript alert OK option of Product Added
